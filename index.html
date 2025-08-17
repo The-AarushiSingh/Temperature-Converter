@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Temperature Converter</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(15px);
+      padding: 30px;
+      border-radius: 20px;
+      width: 400px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+    .input-group label {
+      flex: 1;
+    }
+    .input-group input {
+      flex: 2;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    .history {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #eee;
+    }
+    .theme-toggle {
+      margin-top: 10px;
+      text-align: center;
+    }
+    button {
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ddd;
+    }
+    body.dark {
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #eee;
+    }
+    body.dark .container {
+      background: rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌡️ Temp Converter</h1>
+
+    <div class="input-group">
+      <label for="celsius">Celsius</label>
+      <input type="number" id="celsius" placeholder="°C">
+    </div>
+    <div class="input-group">
+      <label for="fahrenheit">Fahrenheit</label>
+      <input type="number" id="fahrenheit" placeholder="°F">
+    </div>
+    <div class="input-group">
+      <label for="kelvin">Kelvin</label>
+      <input type="number" id="kelvin" placeholder="K">
+    </div>
+    <div class="input-group">
+      <label for="rankine">Rankine</label>
+      <input type="number" id="rankine" placeholder="°R">
+    </div>
+
+    <div class="theme-toggle">
+      <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+    </div>
+
+    <div class="history">
+      <strong>History:</strong>
+      <ul id="history-list"></ul>
+    </div>
+  </div>
+
+  <script>
+    const celsius = document.getElementById('celsius');
+    const fahrenheit = document.getElementById('fahrenheit');
+    const kelvin = document.getElementById('kelvin');
+    const rankine = document.getElementById('rankine');
+    const historyList = document.getElementById('history-list');
+
+    const inputs = [celsius, fahrenheit, kelvin, rankine];
+
+    function addHistory(entry) {
+      const li = document.createElement('li');
+      li.textContent = entry;
+      historyList.insertBefore(li, historyList.firstChild);
+      if (historyList.childElementCount > 5) {
+        historyList.removeChild(historyList.lastChild);
+      }
+    }
+
+    function convert(source) {
+      let c;
+      if (source === celsius) c = parseFloat(celsius.value);
+      if (source === fahrenheit) c = (parseFloat(fahrenheit.value) - 32) * 5/9;
+      if (source === kelvin) c = parseFloat(kelvin.value) - 273.15;
+      if (source === rankine) c = (parseFloat(rankine.value) - 491.67) * 5/9;
+
+      if (isNaN(c)) return;
+
+      celsius.value = (c).toFixed(2);
+      fahrenheit.value = (c * 9/5 + 32).toFixed(2);
+      kelvin.value = (c + 273.15).toFixed(2);
+      rankine.value = ((c + 273.15) * 9/5).toFixed(2);
+
+      addHistory(`C:${c.toFixed(2)} | F:${fahrenheit.value} | K:${kelvin.value} | R:${rankine.value}`);
+    }
+
+    inputs.forEach(input => {
+      input.addEventListener('input', () => convert(input));
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+  </script>
+</body>
+</html>
